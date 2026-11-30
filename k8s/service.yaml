@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: express-prometheus-app
+  namespace: express-prometheus-app
   labels:
     app: express-prometheus-app
   annotations:
