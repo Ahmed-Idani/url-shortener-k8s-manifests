@@ -9,10 +9,11 @@ metadata:
     prometheus.io/port: "3000"
     prometheus.io/path: "/metrics"
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: express-prometheus-app
   ports:
     - name: http
       port: 3000
       targetPort: http
+      nodePort: 30080
