@@ -1,0 +1,21 @@
+# App of Apps: the root Application watches the argocd/ folder.
+# Apply it ONCE to bootstrap the cluster:  kubectl apply -f bootstrap/root.yaml
+# After that, every Application in argocd/ is managed from Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Ahmed-Idani/url-shortener-k8s-manifests.git
+    targetRevision: main
+    path: argocd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
