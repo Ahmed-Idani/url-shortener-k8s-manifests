@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: sidahmeed/express-prometheus-app:1.0.1
+          image: sidahmeed/express-prometheus-app:1.0.6
           imagePullPolicy: Always
           ports:
             - name: http
