@@ -128,6 +128,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -188,6 +189,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -252,6 +254,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -316,6 +319,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -376,6 +380,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -440,6 +445,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -538,12 +544,33 @@ data:
               "color": {
                 "mode": "thresholds"
               },
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
                     "color": "text",
                     "value": null
+                  },
+                  {
+                    "color": "green",
+                    "value": 1
+                  },
+                  {
+                    "color": "blue",
+                    "value": 2
+                  },
+                  {
+                    "color": "red",
+                    "value": 3
+                  },
+                  {
+                    "color": "orange",
+                    "value": 4
+                  },
+                  {
+                    "color": "purple",
+                    "value": 5
                   }
                 ]
               },
@@ -560,9 +587,7 @@ data:
             "rowHeight": 0.8,
             "alignValue": "left",
             "legend": {
-              "showLegend": true,
-              "displayMode": "list",
-              "placement": "bottom"
+              "showLegend": false
             },
             "tooltip": {
               "mode": "single"
@@ -625,12 +650,21 @@ data:
               "color": {
                 "mode": "thresholds"
               },
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
                     "color": "text",
                     "value": null
+                  },
+                  {
+                    "color": "green",
+                    "value": 1
+                  },
+                  {
+                    "color": "orange",
+                    "value": 2
                   }
                 ]
               },
@@ -647,9 +681,7 @@ data:
             "rowHeight": 0.8,
             "alignValue": "left",
             "legend": {
-              "showLegend": true,
-              "displayMode": "list",
-              "placement": "bottom"
+              "showLegend": false
             },
             "tooltip": {
               "mode": "single"
@@ -945,6 +977,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -1005,6 +1038,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -1065,6 +1099,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -1129,6 +1164,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -1193,6 +1229,7 @@ data:
             "defaults": {
               "unit": "none",
               "mappings": [],
+              "decimals": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -1405,7 +1442,8 @@ data:
                   "group": "A"
                 },
                 "axisPlacement": "auto",
-                "barAlignment": 0
+                "barAlignment": 0,
+                "axisSoftMax": 1
               },
               "color": {
                 "mode": "palette-classic"
@@ -1628,7 +1666,8 @@ data:
                   "group": "A"
                 },
                 "axisPlacement": "auto",
-                "barAlignment": 0
+                "barAlignment": 0,
+                "axisSoftMax": 1
               },
               "color": {
                 "mode": "palette-classic"
@@ -1639,9 +1678,9 @@ data:
           },
           "options": {
             "legend": {
-              "displayMode": "list",
+              "displayMode": "hidden",
               "placement": "bottom",
-              "showLegend": true
+              "showLegend": false
             },
             "tooltip": {
               "mode": "multi",
@@ -1694,7 +1733,8 @@ data:
                   "group": "A"
                 },
                 "axisPlacement": "auto",
-                "barAlignment": 0
+                "barAlignment": 0,
+                "axisSoftMax": 0.05
               },
               "color": {
                 "mode": "palette-classic"
