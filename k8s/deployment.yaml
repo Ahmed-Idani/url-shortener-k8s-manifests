@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-prometheus-app
+  labels:
+    app: express-prometheus-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: express-prometheus-app
+  template:
+    metadata:
+      labels:
+        app: express-prometheus-app
+    spec:
+      containers:
+        - name: app
+          image: sidahmeed/express-prometheus-app:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
