@@ -1,0 +1,19 @@
+# Scrapes the application's /metrics endpoint (prom-client: http_requests_total,
+# http_request_duration_seconds, Node.js default metrics).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: express-prometheus-app
+  namespace: monitoring
+  labels:
+    app: express-prometheus-app
+spec:
+  namespaceSelector:
+    matchNames: [express-prometheus-app]
+  selector:
+    matchLabels:
+      app: express-prometheus-app
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
