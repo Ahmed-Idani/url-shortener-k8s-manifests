@@ -1,0 +1,43 @@
+# Alerting rules evaluated by Prometheus, routed by Alertmanager, visible in Grafana.
+# "for: 2m" = the condition must hold for 2 minutes: Pending first, then Firing.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gitops-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: gitops.argocd
+      rules:
+        - alert: ArgoCDAppDegraded
+          expr: max by (name) (argocd_app_info{health_status="Degraded"}) > 0
+          for: 2m
+          labels:
+            severity: critical
+            tp: tp4
+          annotations:
+            summary: "Application ArgoCD {{ $labels.name }} Degraded"
+            description: "L'application {{ $labels.name }} est en état Degraded depuis plus de 2 minutes (pods en échec)."
+        - alert: ArgoCDAppOutOfSync
+          expr: max by (name) (argocd_app_info{sync_status="OutOfSync"}) > 0
+          for: 2m
+          labels:
+            severity: warning
+            tp: tp4
+          annotations:
+            summary: "Application ArgoCD {{ $labels.name }} OutOfSync"
+            description: "Le cluster ne correspond plus à Git pour {{ $labels.name }} depuis plus de 2 minutes."
+    - name: gitops.workloads
+      rules:
+        - alert: PodImagePullOrCrashLoop
+          expr: |
+            max by (namespace, pod, reason) (
+              kube_pod_container_status_waiting_reason{reason=~"ImagePullBackOff|ErrImagePull|CrashLoopBackOff"}
+            ) > 0
+          for: 2m
+          labels:
+            severity: critical
+            tp: tp4
+          annotations:
+            summary: "Pod {{ $labels.pod }} bloqué ({{ $labels.reason }})"
+            description: "Le pod {{ $labels.namespace }}/{{ $labels.pod }} est en {{ $labels.reason }} depuis plus de 2 minutes."
