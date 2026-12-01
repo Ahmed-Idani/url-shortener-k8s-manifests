@@ -6,7 +6,7 @@ metadata:
   labels:
     app: express-prometheus-app
 spec:
-  replicas: 4
+  replicas: 2
   progressDeadlineSeconds: 10   # rollout marked failed (Degraded) after 10s without progress
   selector:
     matchLabels:
